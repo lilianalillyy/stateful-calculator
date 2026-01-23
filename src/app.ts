@@ -199,7 +199,7 @@ class Calculator {
     enterDigit(digit: string) {
         // Validate input, must be a single digit 0-9.
         // TODO: I'm sure there's a more elegant way to do this.
-        if (digit.length !== 1 || ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"].includes(digit)) {
+        if (digit.length !== 1 || !["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"].includes(digit)) {
             return;
         }
 
