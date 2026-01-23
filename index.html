@@ -1,47 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Calculator</title>
+    <link rel="stylesheet" href="/public/app.css" />
+  </head>
 
-    <link rel="stylesheet" href="/public/app.css">
+  <body>
+    <main class="app">
+      <section class="calc" aria-label="Calculator">
+        <header class="display" role="group" aria-label="Display">
+          <div class="display__expr" id="expr" aria-hidden="true"></div>
+          <output class="display__value" id="display" aria-live="polite"
+            >0</output
+          >
+        </header>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+        <div class="keys" role="group" aria-label="Keys">
+          <button class="key key--muted" data-action="ac" type="button">
+            AC
+          </button>
+          <button
+            class="key key--muted"
+            data-action="back"
+            type="button"
+            aria-label="Backspace"
+          >
+            ⌫
+          </button>
+          <button class="key key--muted" data-action="sign" type="button">
+            ±
+          </button>
+          <button class="key key--op" data-operator="/" type="button">÷</button>
 
-</head>
-<body>
-    <div class="container">
-        <div class="view">
-            <div class="history"></div>
-            <div class="expression"></div>
+          <button class="key" data-digit="7" type="button">7</button>
+          <button class="key" data-digit="8" type="button">8</button>
+          <button class="key" data-digit="9" type="button">9</button>
+          <button class="key key--op" data-operator="*" type="button">×</button>
+
+          <button class="key" data-digit="4" type="button">4</button>
+          <button class="key" data-digit="5" type="button">5</button>
+          <button class="key" data-digit="6" type="button">6</button>
+          <button class="key key--op" data-operator="-" type="button">−</button>
+
+          <button class="key" data-digit="1" type="button">1</button>
+          <button class="key" data-digit="2" type="button">2</button>
+          <button class="key" data-digit="3" type="button">3</button>
+          <button class="key key--op" data-operator="+" type="button">+</button>
+
+          <button class="key key--wide" data-digit="0" type="button">0</button>
+          <button class="key" data-action="dot" type="button">.</button>
+          <button class="key key--equals" data-action="eq" type="button">
+            =
+          </button>
         </div>
-        <div class="keys">
-            <div class="numpad">
-                <div class="key" data-digit="9">9</div>
-                <div class="key" data-digit="8">8</div>
-                <div class="key" data-digit="7">7</div> 
-                <div class="key" data-digit="6">6</div>
-                <div class="key" data-digit="5">5</div>
-                <div class="key" data-digit="4">4</div>
-                <div class="key" data-digit="3">3</div>
-                <div class="key" data-digit="2">2</div>
-                <div class="key" data-digit="1">1</div>
-                <div class="key" data-digit="0">0</div>
-            </div>
-            <div class="operations">
-                <div class="key" data-op="+">+</div>
-                <div class="key" data-op="-">-</div>
-                <div class="key" data-op="*">*</div>
-                <div class="key" data-op="/">/</div>
-
-                <div class="key" data-action="=">=</div>
-            </div>
-        </div>
-    </div>
+      </section>
+      <p class="hint">
+        <b>Můžete použít i klávesnici:</b> <br />
+        0–9, + − * /, Enter, Backspace, Esc, . a ,
+      </p>
+    </main>
 
     <script src="/dist/app.js"></script>
-</body>
+  </body>
 </html>

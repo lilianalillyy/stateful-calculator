@@ -1,14 +1,12 @@
 {
   "name": "calculator",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Simple calculator",
+  "main": "src/app.ts",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "tsc ."
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Mia Runštuková (Pilchová) <pilchova@lilianaa.dev>",
   "packageManager": "pnpm@10.11.1",
   "devDependencies": {
     "typescript": "^5.9.3"

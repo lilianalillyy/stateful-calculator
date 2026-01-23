@@ -1,71 +1,126 @@
-:root {
-    --primary: #ffffff;
-    --primary-contrast: #000000;
-
-    --secondary: #9ca3af;
-    --secondary-lighter: #e5e7eb;
-    --secondary-contrast: #111827;
-
-    --theme: #6d28d9;
-    --theme-lighter: #7c3aed;
-    --theme-contrast: #ede9fe;
-    
-    --border-radius: 6px;
-    --font-sans: "DM Sans", sans-serif;
+/**
+ * ain't nobody asked for some fancy css. i wanted to make this nicer but i spent so much time on js that
+ * i had to rewrite this to the easiest style possible. maybe later i'll come back to this (said no one ever).
+ */
+* {
+  box-sizing: border-box;
 }
 
 body {
-    font-family: var(--font-sans);
-    background-color: var(--primary);
-    color: var(--secondary);
+  margin: 0;
+  font-family:
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Ubuntu,
+    Cantarell,
+    Noto Sans,
+    Arial;
+  background: #f4f5f7;
+  color: #111827;
 }
 
-.container {
-    max-width: 500px;
-    border-radius: var(--border-radius);
-    padding: 0.5rem;
-    border: 1px solid var(--secondary);
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.calc {
+  width: min(420px, 100%);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.display {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px;
+  background: #f9fafb;
+  min-height: 88px;
+  display: grid;
+  gap: 6px;
+}
+
+.display__expr {
+  min-height: 18px;
+  text-align: right;
+  font-size: 13px;
+  color: #6b7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.display__value {
+  text-align: right;
+  font-size: 38px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .keys {
-    display: flex;
-    gap: 0.5rem;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
 }
 
 .key {
-    cursor: pointer;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--theme-lighter);
-    color: var(--primary);
-    border: 1px solid var(--theme-lighter);
-    border-radius: calc(var(--border-radius) * 2);
-    font-size: 1.25em;
-    padding: 1rem 1.5rem;
-    transition: background-color 0.3s cubic-bezier(0.075, 0.82, 0.165, 1);
-}
-
-.key[data-value="="] {
-    background-color: var(--theme);
-    border-color: var(--theme);
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px 10px;
+  background: #ffffff;
+  font-size: 18px;
+  cursor: pointer;
 }
 
 .key:hover {
-    background-color: var(--theme-contrast);
-    color: var(--theme);
+  background: #f3f4f6;
 }
 
-.numpad {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0.5rem;
-    flex-grow: 2;
+.key:active {
+  transform: translateY(1px);
 }
 
-.operations {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    flex-grow: 1;
+.key:focus-visible {
+  outline: 3px solid rgba(67, 56, 202, 0.5);
+  outline-offset: 2px;
+}
+
+.key--muted {
+  background: #f9fafb;
+}
+
+.key--op {
+  background: #eef2ff;
+}
+
+.key--equals {
+  background: #4338ca;
+  color: #ffffff;
+  border-color: #4338ca;
+  font-weight: 600;
+}
+
+.key--equals:hover {
+    background: #4f46e5;
+    border-color: #4f46e5;
+}
+
+.key--wide {
+  grid-column: span 2;
+}
+
+.hint {
+  margin: 10px 2px 0;
+  font-size: 12.5px;
+  color: #6b7280;
 }
