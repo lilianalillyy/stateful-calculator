@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+
+    <link rel="stylesheet" href="/public/app.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <div class="container">
+        <div class="view">
+            <div class="history"></div>
+            <div class="expression"></div>
+        </div>
+        <div class="keys">
+            <div class="numpad">
+                <div class="key" data-digit="9">9</div>
+                <div class="key" data-digit="8">8</div>
+                <div class="key" data-digit="7">7</div> 
+                <div class="key" data-digit="6">6</div>
+                <div class="key" data-digit="5">5</div>
+                <div class="key" data-digit="4">4</div>
+                <div class="key" data-digit="3">3</div>
+                <div class="key" data-digit="2">2</div>
+                <div class="key" data-digit="1">1</div>
+                <div class="key" data-digit="0">0</div>
+            </div>
+            <div class="operations">
+                <div class="key" data-op="+">+</div>
+                <div class="key" data-op="-">-</div>
+                <div class="key" data-op="*">*</div>
+                <div class="key" data-op="/">/</div>
+
+                <div class="key" data-action="=">=</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/dist/app.js"></script>
+</body>
+</html>
